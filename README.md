@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Infinity Lab" src="./assets/banner-dark.svg" width="100%">
+  </picture>
+</div>
+
 # Infinity — Linux Process Exhaustion & Fork-Bomb Defense Lab
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -10,6 +18,13 @@ An educational security demonstration exploring **Linux process exhaustion**, **
 > **Educational & Defensive Use Only.** Unbounded process spawning can exhaust PIDs and memory, freezing an unprotected host. `infiniteterminal.sh` now defaults to safe limits (`--max-spawns 5`), performs pre-flight `ulimit -u` inspection, and requires `--confirm` before launching any process.
 
 ---
+
+
+## Live Dry-Run & Safety Preview
+
+<p align="center">
+  <img src="./assets/demo-preview.svg" alt="Infinity Lab — Live Dry-Run & Safety Preview" width="100%">
+</p>
 
 ## Fork-Bomb & Process Exhaustion Mechanics
 

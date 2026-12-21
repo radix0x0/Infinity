@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="Infinity Lab — Linux Process-Exhaustion, Fork-Bomb Mechanics &amp; ulimit/cgroup Defense">
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0e12"/>
+      <stop offset="100%" stop-color="#13161c"/>
+    </linearGradient>
+    <linearGradient id="line-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e09f4e"/>
+      <stop offset="60%" stop-color="#8ecae6"/>
+      <stop offset="100%" stop-color="#13161c" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1d222c" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="220" rx="14" fill="url(#bg-dark)"/>
+  <rect width="900" height="220" rx="14" fill="url(#grid-dark)" opacity="0.65"/>
+  <rect x="0.75" y="0.75" width="898.5" height="218.5" rx="13.5" fill="none" stroke="#262c38" stroke-width="1.5"/>
+
+  <circle cx="28" cy="26" r="5" fill="#e09f4e"/>
+  <circle cx="46" cy="26" r="5" fill="#8ecae6" opacity="0.8"/>
+  <circle cx="64" cy="26" r="5" fill="#3a4252"/>
+  <text x="84" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#8ecae6" letter-spacing="0.4">
+    radix0x0/Infinity  $ ./infiniteterminal.sh --dry-run
+  </text>
+  <line x1="20" y1="44" x2="880" y2="44" stroke="#1e2430" stroke-width="1"/>
+
+  <text x="32" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#efede6" letter-spacing="-0.8">
+    Infinity<tspan fill="#e09f4e"> Lab</tspan>
+  </text>
+
+  <rect x="32" y="118" width="540" height="2" rx="1" fill="url(#line-dark)"/>
+
+  <text x="32" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#d1d5db">
+    Linux Process-Exhaustion, Fork-Bomb Mechanics &amp; ulimit/cgroup Defense
+  </text>
+  <text x="32" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#8ecae6">
+    Safe by default · --confirm required · --max-spawns · ShellCheck CI
+  </text>
+
+  <rect x="616" y="64" width="254" height="128" rx="10" fill="#0c0e12" fill-opacity="0.88" stroke="#262c38" stroke-width="1"/>
+  <text x="634" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#e09f4e" letter-spacing="1">
+    SAFETY // GUARDS
+  </text>
+  <line x1="634" y1="97" x2="852" y2="97" stroke="#1e2430" stroke-width="1"/>
+  <text x="634" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#efede6"><tspan fill="#e09f4e">&gt;</tspan> Pre-flight ulimit -u check</text>
+  <text x="634" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#efede6"><tspan fill="#e09f4e">&gt;</tspan> Emulator auto-detection</text>
+  <text x="634" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#efede6"><tspan fill="#e09f4e">&gt;</tspan> 8/8 Automated Checks</text>
+  <text x="634" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#8ecae6">
+    [ mode: SAFE_DRY_RUN ]
+  </text>
+</svg>
