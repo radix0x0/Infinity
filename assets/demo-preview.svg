@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 306" width="900" height="306" role="img" aria-label="Infinity — Safe Dry-Run &amp; Pre-Flight Inspection">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 306" width="900" height="306" role="img" aria-label="Infinity - Safe Dry-Run &amp; Pre-Flight Inspection">
   <rect width="900" height="306" rx="12" fill="#0c0e12"/>
   <rect x="0.75" y="0.75" width="898.5" height="304.5" rx="11.5" fill="none" stroke="#262c38" stroke-width="1.5"/>
   <path d="M 1 12 Q 1 1 12 1 L 888 1 Q 899 1 899 12 L 899 38 L 1 38 Z" fill="#13161c"/>
   <circle cx="24" cy="20" r="5" fill="#e09f4e"/>
   <circle cx="42" cy="20" r="5" fill="#8ecae6" opacity="0.8"/>
   <circle cx="60" cy="20" r="5" fill="#3a4252"/>
-  <text x="80" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#9ca3af">Infinity — Safe Dry-Run &amp; Pre-Flight Inspection</text>
+  <text x="80" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#9ca3af">Infinity - Safe Dry-Run &amp; Pre-Flight Inspection</text>
   <line x1="1" y1="38" x2="899" y2="38" stroke="#1e2430" stroke-width="1"/>
   <text x="26" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#8ecae6" xml:space="preserve">$ bash infiniteterminal.sh --dry-run --max-spawns 3 --delay 0.5</text>
   <text x="26" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#e09f4e" xml:space="preserve">[pre-flight] user=matrix current_processes=0 ulimit_u=2666</text>

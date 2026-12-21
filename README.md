@@ -6,7 +6,7 @@
   </picture>
 </div>
 
-# Infinity — Linux Process Exhaustion & Fork-Bomb Defense Lab
+# Infinity - Linux Process Exhaustion & Fork-Bomb Defense Lab
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![CI](https://github.com/radix007/Infinity/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -23,7 +23,7 @@ An educational security demonstration exploring **Linux process exhaustion**, **
 ## Live Dry-Run & Safety Preview
 
 <p align="center">
-  <img src="./assets/demo-preview.svg" alt="Infinity Lab — Live Dry-Run & Safety Preview" width="100%">
+  <img src="./assets/demo-preview.svg" alt="Infinity Lab - Live Dry-Run & Safety Preview" width="100%">
 </p>
 
 ## Fork-Bomb & Process Exhaustion Mechanics
@@ -56,7 +56,7 @@ To run a bounded demonstration in a disposable VM or lab environment:
 
 | Flag | Description | Default |
 | :--- | :--- | :--- |
-| `-h, --help` | Show usage and exit | — |
+| `-h, --help` | Show usage and exit | - |
 | `--dry-run` | Run `ulimit -u` pre-flight check and print planned spawns without launching | `false` |
 | `--max-spawns N` | Maximum number of terminal processes to launch | `5` |
 | `--delay SEC` | Delay in seconds between spawns | `0.5` |
@@ -122,4 +122,4 @@ bash tests/test_infinity.sh
 ## Contributing & License
 
 - See [Contributing.md](Contributing.md) for contribution guidelines.
-- Licensed under the GNU General Public License v3.0 — see [LICENSE](LICENSE).
+- Licensed under the GNU General Public License v3.0 - see [LICENSE](LICENSE).
