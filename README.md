@@ -12,10 +12,10 @@
 [![CI](https://github.com/radix0x0/Infinity/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Shell: Bash](https://img.shields.io/badge/Shell-Bash-4EAA25.svg)](infiniteterminal.sh)
 
-An educational security demonstration exploring **Linux process exhaustion**, **fork-bomb mechanics**, and how **`ulimit` / systemd / cgroup** controls mitigate Denial-of-Service (DoS) attacks caused by unbounded process spawning.
+An educational security demonstration exploring **Linux process exhaustion**, **fork-bomb mechanics**, and how **`ulimit` / systemd / cgroup** controls mitigate Denial-of-Service (DoS) attacks caused by exponential process spawning.
 
 > [!WARNING]
-> **Educational & Defensive Use Only.** Unbounded process spawning can exhaust PIDs and memory, freezing an unprotected host. `infiniteterminal.sh` now defaults to safe limits (`--max-spawns 5`), performs pre-flight `ulimit -u` inspection, and requires `--confirm` before launching any process.
+> **Educational & Defensive Use Only.** Uncontrolled recursive process creation causes exponential growth (`1, factor, factor^2, ...`) that can exhaust PIDs and memory, freezing an unprotected host. `infiniteterminal.sh` implements true recursive process spawning where each process forks `--factor` children, while defaulting to safe bounds (`--max-spawns 5 --factor 2`), performing pre-flight `ulimit -u` and cgroup `pids.max` inspection, and requiring `--confirm` before launching any process.
 
 ---
 
@@ -26,13 +26,24 @@ An educational security demonstration exploring **Linux process exhaustion**, **
   <img src="./assets/demo-preview.svg" alt="Infinity Lab - Live Dry-Run & Safety Preview" width="100%">
 </p>
 
-## Fork-Bomb & Process Exhaustion Mechanics
+## What Is a Fork Bomb?
 
-A classic fork bomb (or unbounded terminal spawner) creates processes exponentially or in a tight loop until the kernel's process table (`pid_max`) or user process quota (`RLIMIT_NPROC`) is saturated:
+A **fork bomb** is a denial-of-service (DoS) pattern caused by **uncontrolled recursive process creation**: a process starts two or more child processes, and each child executes the exact same routine, starting additional child processes of its own.
+
+Because every generation multiplies by the branching factor (`1, k, k^2, k^3, ...`), process count grows **exponentially** rather than linearly until the host's kernel process table (`pid_max`), per-user process quota (`RLIMIT_NPROC` / `ulimit -u`), or cgroup task limit (`pids.max`) is exhausted:
 
 1. **PID / Task-Struct Exhaustion**: Every spawned process allocates kernel `task_struct` memory and consumes a PID slot.
 2. **CPU & Context-Switch Thrashing**: Thousands of runnable processes starve interactive shells, preventing administrators from even spawning `kill` or `pkill`.
 3. **Memory & OOM Pressure**: GUI terminal emulators allocate significant RSS per window, accelerating swap thrashing and OOM-killer invocation.
+
+### What This Lab Implements
+
+To demonstrate fork-bomb mechanics safely without locking up your machine, [`infiniteterminal.sh`](infiniteterminal.sh) implements **bounded recursive process creation** (`spawn_recursive`) paired with resource-limit inspection:
+
+- **True Recursive Branching**: Each spawned process launches the target command/terminal and recursively forks `--factor` child processes that run the same function.
+- **Safety Bounds**: Total spawns across the recursion tree are atomically capped via `--max-spawns` (default `5`), optionally bounded by `--max-depth`, and require explicit `--confirm` acknowledgement.
+- **Limit Inspection & Enforcement**: Pre-flight checks report `ulimit -u` and Linux cgroup `pids.max` / `pids.current`, while `--ulimit N` lets you apply a `RLIMIT_NPROC` cap before recursion begins and observe fork failures gracefully.
+- **Safe Simulation**: `--dry-run` prints the planned recursion tree (`depth=0, 1, 2, ...`) without spawning any child processes.
 
 ---
 
@@ -43,13 +54,13 @@ Inspect your current process limits safely with `--dry-run` (no processes are sp
 ```bash
 chmod +x infiniteterminal.sh
 ./infiniteterminal.sh --help
-./infiniteterminal.sh --dry-run --max-spawns 5 --delay 0.5
+./infiniteterminal.sh --dry-run --max-spawns 7 --factor 2 --delay 0.5
 ```
 
-To run a bounded demonstration in a disposable VM or lab environment:
+To run a bounded exponential demonstration in a disposable VM or lab environment:
 
 ```bash
-./infiniteterminal.sh --confirm --max-spawns 3 --delay 1
+./infiniteterminal.sh --confirm --max-spawns 7 --factor 2 --delay 1
 ```
 
 ### CLI Options
@@ -57,10 +68,13 @@ To run a bounded demonstration in a disposable VM or lab environment:
 | Flag | Description | Default |
 | :--- | :--- | :--- |
 | `-h, --help` | Show usage and exit | - |
-| `--dry-run` | Run `ulimit -u` pre-flight check and print planned spawns without launching | `false` |
-| `--max-spawns N` | Maximum number of terminal processes to launch | `5` |
-| `--delay SEC` | Delay in seconds between spawns | `0.5` |
-| `--terminal NAME` | Terminal emulator binary (`konsole`, `gnome-terminal`, `xterm`, `terminator`, `alacritty`) | Auto-detected |
+| `--dry-run` | Run `ulimit -u` / cgroup pre-flight check and print planned recursion tree | `false` |
+| `--max-spawns N` | Maximum total number of processes to launch | `5` |
+| `--max-depth N` | Maximum recursion depth (non-negative integer) | Unlimited |
+| `--factor N` | Child processes forked per process (`>= 2`) | `2` |
+| `--delay SEC` | Delay in seconds before each process forks children | `0.5` |
+| `--ulimit N` | Apply `ulimit -u N` (`RLIMIT_NPROC`) before recursive spawning | Unchanged |
+| `--terminal NAME` | Terminal emulator or command (`konsole`, `gnome-terminal`, `xterm`, `terminator`, `alacritty`, or custom) | Auto-detected |
 | `--confirm` | Required acknowledgement to actually spawn processes | `false` |
 
 ---
