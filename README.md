@@ -9,7 +9,7 @@
 # Infinity - Linux Process Exhaustion & Fork-Bomb Defense Lab
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![CI](https://github.com/radix007/Infinity/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/radix0x0/Infinity/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Shell: Bash](https://img.shields.io/badge/Shell-Bash-4EAA25.svg)](infiniteterminal.sh)
 
 An educational security demonstration exploring **Linux process exhaustion**, **fork-bomb mechanics**, and how **`ulimit` / systemd / cgroup** controls mitigate Denial-of-Service (DoS) attacks caused by unbounded process spawning.
