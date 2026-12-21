@@ -31,13 +31,13 @@
 
 ### Before running the script ::
 
-![Before running the script](Media/before.png)
+![Before running the script](media/before.png)
 
 ### After running the script ::
 
-![After running the script](Media/after.png)
+![After running the script](media/after.png)
 
-![top output first 10 lines](Media/top_output.png)
+![top output first 10 lines](media/top_output.png)
 
 # Contributing ::
 
